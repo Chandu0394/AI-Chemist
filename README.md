@@ -1,78 +1,61 @@
-# AI Chemist Project
+# AI Chemist
 
-## Overview
+A Streamlit web app that identifies pharmaceutical tablets from a photo. You upload an image and the app sends it to Google Gemini (`gemini-1.5-flash`), which returns a structured description of each tablet it recognizes: name, purpose, key features, common uses and specifications.
 
-The **AI Chemist** application is an innovative web-based tool designed to assist users in analyzing pharmaceutical tablets through image recognition and artificial intelligence. Utilizing advanced generative AI models, the app identifies tablets from uploaded images and provides detailed descriptions of each tablet's attributes, uses, and functionalities, while ensuring that users receive accurate and reliable information without medical advice.
+**Live demo:** https://chemist-ai.streamlit.app/
 
-## Features
+> This is an educational project. Its output is not medical advice. Always check medicines with a pharmacist or doctor.
 
-- **User-Friendly Interface**: The application features a straightforward Streamlit-based user interface that allows users to easily upload images of tablets and enter prompts.
-- **Image Processing**: Users can upload images in formats such as JPG, JPEG, and PNG, which are then processed by the AI model.
-- **Generative AI Integration**: The app utilizes Google’s Gemini AI model (specifically `gemini-1.5-flash`) to generate detailed descriptions based on the visual analysis of the tablets.
-- **Error Handling**: Robust error handling is implemented to guide users if issues arise during processing, such as missing files or API errors.
-- **Environment Variable Management**: Securely manages the Google API key using a `.env` file to protect sensitive information.
+## How it works
 
-## Technologies Used
+1. The user uploads a JPG, JPEG or PNG image and can type an optional prompt.
+2. `input_image_setup()` reads the uploaded bytes and MIME type into the format the Gemini SDK expects.
+3. `get_gemini_response()` sends the prompt and image to `gemini-1.5-flash` through the `google-generativeai` SDK.
+4. The response is rendered in the page. Errors such as a missing file or an API failure are shown with `st.error`.
 
-- **Streamlit**: A powerful framework for building interactive web applications in Python.
-- **Google Generative AI**: Utilizes Google’s advanced AI models for processing and generating content.
-- **Pillow**: A Python Imaging Library (PIL) fork used for opening, manipulating, and saving images.
-- **dotenv**: A Python package that loads environment variables from a `.env` file for configuration.
+## Tech stack
 
-## Installation
+Python, Streamlit, Google Generative AI (Gemini 1.5 Flash), Pillow, python-dotenv
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/Chandu0394/AI-Chemist/raw/refs/heads/master/Images/Chemist_A_v2.5.zip
-   cd MyProject
-   ```
+## Project structure
 
-2. Create a virtual environment and activate it:
-   ```bash
-   python -m venv venv
-   source venv/bin/activate  # On Windows use `venv\Scripts\activate`
-   ```
+| Path | Purpose |
+| :--- | :--- |
+| `app.py` | Streamlit app and Gemini calls |
+| `requirements.txt` | Python dependencies |
+| `Images/` | Screenshots used in the documentation |
+| `Project Documentation.pdf` | Project write-up |
+| `App_link.txt` | Link to the deployed app |
 
-3. Install the required libraries:
-   ```bash
-   pip install -r https://github.com/Chandu0394/AI-Chemist/raw/refs/heads/master/Images/Chemist_A_v2.5.zip
-   ```
+## Run locally
 
-4. Set up your Google API key:
-   - Create a `.env` file in the root directory and add your Google API key:
-     ```
-     GOOGLE_API_KEY=your_google_api_key_here
-     ```
-
-## Usage
-
-1. Start the Streamlit app:
-   ```bash
-   streamlit run https://github.com/Chandu0394/AI-Chemist/raw/refs/heads/master/Images/Chemist_A_v2.5.zip
-   ```
-
-2. Open your web browser and navigate to `http://localhost:8501`.
-
-3. Upload an image of a tablet and enter a prompt in the text input field.
-
-4. Click the "Tell me" button to receive a detailed description of the tablet based on the image provided.
-
-## Input Prompt Example
-
-```plaintext
-You are an expert pharmaceutical chemist analyzing tablets from a visual perspective. Please focus solely on identifying and describing the visual attributes of the tablets without providing medical guidance or treatment information.
+```bash
+git clone https://github.com/Chandu0394/AI-Chemist.git
+cd AI-Chemist
+python -m venv venv
+venv\Scripts\activate        # macOS/Linux: source venv/bin/activate
+pip install -r requirements.txt
 ```
 
-## Contributing
+Create a `.env` file in the project root. It is listed in `.gitignore`, so never commit it.
 
-Contributions are welcome! If you have suggestions for improvements or encounter issues, please feel free to open an issue or submit a pull request.
+```env
+GOOGLE_API_KEY=your_google_api_key
+```
+
+Start the app and open http://localhost:8501:
+
+```bash
+streamlit run app.py
+```
+
+## Example prompt
+
+```text
+You are an expert pharmaceutical chemist. Identify the tablets in the image and describe
+their purpose, key features, common uses and specifications.
+```
 
 ## License
 
-This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
-
-## Acknowledgments
-
-- Thank you to the creators of Streamlit, Google Generative AI, and all other libraries that made this project possible.
-- Special thanks to the contributors and open-source community for their invaluable resources and support.
-
+MIT. See [LICENSE](LICENSE).
